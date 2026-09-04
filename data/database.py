@@ -1,10 +1,12 @@
+import os
 from sqlalchemy import create_engine, Column, String, Text, DateTime
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from datetime import datetime
 
-DATABASE_URL = "sqlite:///earningsedge.db"
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///earningsedge.db")
 
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
 Session = sessionmaker(bind=engine)
 
 
